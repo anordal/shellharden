@@ -86,10 +86,10 @@ fn treatfile_fallible(
 	let mut fill :usize = 0;
 	let mut buf = [0; MAXHORIZON];
 
-	let mut state :Vec<Box<dyn Situation>> = vec!{Box::new(SitNormal {
+	let mut state :Vec<Box<dyn Situation>> = vec![Box::new(SitNormal {
 		end_trigger: 0x100,
 		end_replace: None,
-	})};
+	})];
 
 	loop {
 		let bytes = fi.read(&mut buf[fill ..]).map_err(Error::Stdio)?;
@@ -286,7 +286,7 @@ fn write_color(out :&mut FileOut, code :u32) -> Result<(), std::io::Error> {
 }
 
 pub fn expression_tracker(horizon: &[u8], state: Box<dyn Situation>) -> Result<(bool, usize), ()> {
-	let mut stack = vec!{state};
+	let mut stack = vec![state];
 	let mut color_cur = COLOR_NORMAL;
 
 	match stackmachine(
